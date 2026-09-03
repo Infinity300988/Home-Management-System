@@ -1,0 +1,2863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Home Management System</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    background: #f4f6f9;
+    color: #1f2937;
+}
+
+/* ================= LOGIN ================= */
+
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #2563eb, #4f46e5);
+}
+
+.login-box {
+    width: 400px;
+    max-width: 90%;
+    background: white;
+    padding: 35px;
+    border-radius: 18px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+}
+
+.login-box h1 {
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+.login-box p {
+    text-align: center;
+    color: #6b7280;
+    margin-bottom: 25px;
+}
+
+.login-box input {
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 15px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    outline: none;
+}
+
+.login-box input:focus {
+    border-color: #2563eb;
+}
+
+.primary-btn {
+    width: 100%;
+    border: none;
+    background: #2563eb;
+    color: white;
+    padding: 13px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.primary-btn:hover {
+    background: #1d4ed8;
+}
+
+.login-switch {
+    margin-top: 18px;
+    text-align: center;
+    color: #2563eb;
+    cursor: pointer;
+}
+
+/* ================= APP ================= */
+
+.app {
+    display: none;
+    min-height: 100vh;
+}
+
+.sidebar {
+    position: fixed;
+    width: 240px;
+    height: 100vh;
+    background: #111827;
+    color: white;
+    padding: 25px 15px;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+    padding: 0 12px;
+    margin-bottom: 30px;
+}
+
+.logo span {
+    color: #60a5fa;
+}
+
+.nav-item {
+    padding: 13px 15px;
+    border-radius: 8px;
+    margin-bottom: 6px;
+    cursor: pointer;
+    color: #d1d5db;
+}
+
+.nav-item:hover,
+.nav-item.active {
+    background: #2563eb;
+    color: white;
+}
+
+.logout {
+    position: absolute;
+    bottom: 25px;
+    left: 15px;
+    right: 15px;
+    background: #dc2626;
+    text-align: center;
+}
+
+/* ================= MAIN ================= */
+
+.main {
+    margin-left: 240px;
+    padding: 25px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.topbar h2 {
+    font-size: 26px;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.avatar {
+    width: 40px;
+    height: 40px;
+    background: #2563eb;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+/* ================= PAGES ================= */
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+/* ================= STATS ================= */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    background: white;
+    padding: 20px;
+    border-radius: 14px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+}
+
+.stat-card h4 {
+    color: #6b7280;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.stat-number {
+    font-size: 30px;
+    font-weight: bold;
+}
+
+/* ================= PANELS ================= */
+
+.grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+}
+
+.panel {
+    background: white;
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.panel-header h3 {
+    font-size: 18px;
+}
+
+.add-btn {
+    border: none;
+    background: #2563eb;
+    color: white;
+    padding: 9px 14px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.add-btn:hover {
+    background: #1d4ed8;
+}
+
+/* ================= TABLE ================= */
+
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    text-align: left;
+    color: #6b7280;
+    font-size: 13px;
+    padding: 12px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+td {
+    padding: 14px 12px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.badge {
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    display: inline-block;
+}
+
+.badge.green {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.badge.yellow {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.badge.red {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.badge.blue {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.delete-btn {
+    background: #fee2e2;
+    color: #dc2626;
+    border: none;
+    padding: 7px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.small-btn {
+    border: none;
+    padding: 6px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    background: #e5e7eb;
+}
+
+.quantity-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.quantity-controls button {
+    width: 28px;
+    height: 28px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    background: #e5e7eb;
+}
+
+/* ================= CHORES ================= */
+
+.chore {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px;
+    border-bottom: 1px solid #eee;
+}
+
+.chore:last-child {
+    border-bottom: none;
+}
+
+.chore-left {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.chore-check {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+}
+
+.completed {
+    text-decoration: line-through;
+    color: #9ca3af;
+}
+
+/* ================= SHOPPING ================= */
+
+.shopping-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 13px 0;
+    border-bottom: 1px solid #eee;
+}
+
+/* ================= NOTIFICATIONS ================= */
+
+.notification {
+    padding: 15px;
+    border-left: 4px solid #2563eb;
+    background: #eff6ff;
+    margin-bottom: 10px;
+    border-radius: 5px;
+}
+
+.notification.warning {
+    border-left-color: #f59e0b;
+    background: #fffbeb;
+}
+
+.notification.danger {
+    border-left-color: #dc2626;
+    background: #fef2f2;
+}
+
+/* ================= MEMBERS ================= */
+
+.member-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.member {
+    border: 1px solid #e5e7eb;
+    padding: 18px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.member-avatar {
+    width: 55px;
+    height: 55px;
+    margin: auto;
+    margin-bottom: 10px;
+    border-radius: 50%;
+    background: #dbeafe;
+    color: #2563eb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+/* ================= REPORTS ================= */
+
+.report-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.report-card {
+    padding: 25px;
+    background: #f8fafc;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.report-card h2 {
+    font-size: 35px;
+    margin: 10px 0;
+}
+
+/* ================= MODAL ================= */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-box {
+    background: white;
+    width: 450px;
+    max-width: 90%;
+    padding: 25px;
+    border-radius: 14px;
+}
+
+.modal-box h3 {
+    margin-bottom: 20px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #d1d5db;
+    border-radius: 7px;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.cancel-btn {
+    flex: 1;
+    padding: 11px;
+    border: none;
+    background: #e5e7eb;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.save-btn {
+    flex: 1;
+    padding: 11px;
+    border: none;
+    background: #2563eb;
+    color: white;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width: 1000px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .member-grid,
+    .report-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 700px) {
+    .sidebar {
+        width: 70px;
+        padding: 20px 8px;
+    }
+
+    .logo {
+        font-size: 0;
+        text-align: center;
+    }
+
+    .logo span {
+        font-size: 22px;
+    }
+
+    .nav-item {
+        text-align: center;
+        font-size: 0;
+    }
+
+    .nav-item::first-letter {
+        font-size: 20px;
+    }
+
+    .main {
+        margin-left: 70px;
+        padding: 15px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .member-grid,
+    .report-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= LOGIN PAGE ================= -->
+
+<div class="login-page" id="loginPage">
+
+    <div class="login-box">
+
+        <h1>🏠 HomeHub</h1>
+        <p id="loginSubtitle">Home Management System</p>
+
+        <div id="loginForm">
+
+            <input type="email" id="loginEmail" placeholder="Email">
+
+            <input type="password" id="loginPassword" placeholder="Password">
+
+            <button class="primary-btn" onclick="login()">
+                Login
+            </button>
+
+            <div class="login-switch" onclick="showRegister()">
+                Don't have an account? Register
+            </div>
+
+        </div>
+
+        <div id="registerForm" style="display:none">
+
+            <input type="text" id="registerName" placeholder="Full Name">
+
+            <input type="email" id="registerEmail" placeholder="Email">
+
+            <input type="password" id="registerPassword" placeholder="Password">
+
+            <button class="primary-btn" onclick="register()">
+                Create Account
+            </button>
+
+            <div class="login-switch" onclick="showLogin()">
+                Already have an account? Login
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ================= MAIN APPLICATION ================= -->
+
+<div class="app" id="app">
+
+    <!-- SIDEBAR -->
+
+    <div class="sidebar">
+
+        <div class="logo">
+            🏠 <span>HomeHub</span>
+        </div>
+
+        <div class="nav-item active" onclick="showPage('dashboard', this)">
+            🏠 Dashboard
+        </div>
+
+        <div class="nav-item" onclick="showPage('inventory', this)">
+            📦 Inventory
+        </div>
+
+        <div class="nav-item" onclick="showPage('chores', this)">
+            🧹 Chores
+        </div>
+
+        <div class="nav-item" onclick="showPage('shopping', this)">
+            🛒 Shopping List
+        </div>
+
+        <div class="nav-item" onclick="showPage('household', this)">
+            👥 Household
+        </div>
+
+        <div class="nav-item" onclick="showPage('reports', this)">
+            📊 Reports
+        </div>
+
+        <div class="nav-item" onclick="showPage('notifications', this)">
+            🔔 Notifications
+        </div>
+
+        <div class="nav-item logout" onclick="logout()">
+            🚪 Logout
+        </div>
+
+    </div>
+
+
+    <!-- MAIN -->
+
+    <div class="main">
+
+        <div class="topbar">
+
+            <div>
+                <h2 id="pageTitle">Dashboard</h2>
+            </div>
+
+            <div class="user-info">
+
+                <span id="welcomeUser">
+                    Welcome!
+                </span>
+
+                <div class="avatar" id="userAvatar">
+                    U
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ================= DASHBOARD ================= -->
+
+        <div class="page active" id="dashboard">
+
+            <div class="stats">
+
+                <div class="stat-card">
+                    <h4>Total Inventory</h4>
+                    <div class="stat-number" id="statInventory">
+                        0
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <h4>Low Stock</h4>
+                    <div class="stat-number" id="statLowStock">
+                        0
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <h4>Pending Chores</h4>
+                    <div class="stat-number" id="statChores">
+                        0
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <h4>Household Members</h4>
+                    <div class="stat-number" id="statMembers">
+                        0
+                    </div>
+                </div>
+
+            </div>
+
+
+            <div class="grid">
+
+                <div>
+
+                    <div class="panel">
+
+                        <div class="panel-header">
+                            <h3>📦 Inventory Overview</h3>
+
+                            <button class="add-btn"
+                                    onclick="showPageById('inventory')">
+                                View All
+                            </button>
+                        </div>
+
+                        <div id="dashboardInventory"></div>
+
+                    </div>
+
+
+                    <div class="panel">
+
+                        <div class="panel-header">
+                            <h3>🧹 Today's Chores</h3>
+
+                            <button class="add-btn"
+                                    onclick="showPageById('chores')">
+                                View All
+                            </button>
+                        </div>
+
+                        <div id="dashboardChores"></div>
+
+                    </div>
+
+                </div>
+
+
+                <div>
+
+                    <div class="panel">
+
+                        <div class="panel-header">
+                            <h3>🔔 Notifications</h3>
+                        </div>
+
+                        <div id="dashboardNotifications"></div>
+
+                    </div>
+
+
+                    <div class="panel">
+
+                        <div class="panel-header">
+                            <h3>🛒 Shopping List</h3>
+                        </div>
+
+                        <div id="dashboardShopping"></div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ================= INVENTORY ================= -->
+
+        <div class="page" id="inventory">
+
+            <div class="panel">
+
+                <div class="panel-header">
+
+                    <h3>📦 Inventory Management</h3>
+
+                    <button class="add-btn"
+                            onclick="openInventoryModal()">
+                        + Add Item
+                    </button>
+
+                </div>
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>Item</th>
+                                <th>Category</th>
+                                <th>Quantity</th>
+                                <th>Unit</th>
+                                <th>Location</th>
+                                <th>Expiration</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="inventoryTable"></tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ================= CHORES ================= -->
+
+        <div class="page" id="chores">
+
+            <div class="panel">
+
+                <div class="panel-header">
+
+                    <h3>🧹 Chore Management</h3>
+
+                    <button class="add-btn"
+                            onclick="openChoreModal()">
+                        + Add Chore
+                    </button>
+
+                </div>
+
+                <div id="choreList"></div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ================= SHOPPING ================= -->
+
+        <div class="page" id="shopping">
+
+            <div class="panel">
+
+                <div class="panel-header">
+
+                    <h3>🛒 Shopping List</h3>
+
+                    <button class="add-btn"
+                            onclick="addShoppingItem()">
+                        + Add Item
+                    </button>
+
+                </div>
+
+                <div id="shoppingList"></div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ================= HOUSEHOLD ================= -->
+
+        <div class="page" id="household">
+
+            <div class="panel">
+
+                <div class="panel-header">
+
+                    <h3>👥 Household Members</h3>
+
+                    <button class="add-btn"
+                            onclick="addMember()">
+                        + Add Member
+                    </button>
+
+                </div>
+
+                <div class="member-grid" id="memberList"></div>
+
+            </div>
+
+
+            <div class="panel">
+
+                <div class="panel-header">
+
+                    <h3>🏷️ Categories</h3>
+
+                    <button class="add-btn"
+                            onclick="addCategory()">
+                        + Add Category
+                    </button>
+
+                </div>
+
+                <div id="categoryList"></div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ================= REPORTS ================= -->
+
+        <div class="page" id="reports">
+
+            <div class="panel">
+
+                <div class="panel-header">
+                    <h3>📊 Household Reports</h3>
+                </div>
+
+                <div class="report-grid">
+
+                    <div class="report-card">
+
+                        <p>Total Inventory Items</p>
+
+                        <h2 id="reportInventory">
+                            0
+                        </h2>
+
+                    </div>
+
+                    <div class="report-card">
+
+                        <p>Total Stock Quantity</p>
+
+                        <h2 id="reportQuantity">
+                            0
+                        </h2>
+
+                    </div>
+
+                    <div class="report-card">
+
+                        <p>Completed Chores</p>
+
+                        <h2 id="reportCompleted">
+                            0
+                        </h2>
+
+                    </div>
+
+                    <div class="report-card">
+
+                        <p>Pending Chores</p>
+
+                        <h2 id="reportPending">
+                            0
+                        </h2>
+
+                    </div>
+
+                    <div class="report-card">
+
+                        <p>Low Stock Items</p>
+
+                        <h2 id="reportLow">
+                            0
+                        </h2>
+
+                    </div>
+
+                    <div class="report-card">
+
+                        <p>Expiring Items</p>
+
+                        <h2 id="reportExpiring">
+                            0
+                        </h2>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ================= NOTIFICATIONS ================= -->
+
+        <div class="page" id="notifications">
+
+            <div class="panel">
+
+                <div class="panel-header">
+
+                    <h3>🔔 Notifications</h3>
+
+                    <button class="add-btn"
+                            onclick="clearNotifications()">
+                        Clear
+                    </button>
+
+                </div>
+
+                <div id="notificationList"></div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ================= INVENTORY MODAL ================= -->
+
+<div class="modal" id="inventoryModal">
+
+    <div class="modal-box">
+
+        <h3>📦 Add Inventory Item</h3>
+
+        <div class="form-group">
+
+            <label>Item Name</label>
+
+            <input id="itemName"
+                   placeholder="Example: Rice">
+
+        </div>
+
+        <div class="form-group">
+
+            <label>Category</label>
+
+            <select id="itemCategory"></select>
+
+        </div>
+
+        <div class="form-group">
+
+            <label>Quantity</label>
+
+            <input type="number"
+                   id="itemQuantity"
+                   min="0"
+                   placeholder="Example: 5">
+
+        </div>
+
+        <div class="form-group">
+
+            <label>Unit</label>
+
+            <input id="itemUnit"
+                   placeholder="pcs, kg, liters">
+
+        </div>
+
+        <div class="form-group">
+
+            <label>Minimum Stock</label>
+
+            <input type="number"
+                   id="itemMinimum"
+                   min="0"
+                   placeholder="Example: 2">
+
+        </div>
+
+        <div class="form-group">
+
+            <label>Location</label>
+
+            <input id="itemLocation"
+                   placeholder="Kitchen">
+
+        </div>
+
+        <div class="form-group">
+
+            <label>Expiration Date</label>
+
+            <input type="date"
+                   id="itemExpiration">
+
+        </div>
+
+        <div class="modal-actions">
+
+            <button class="cancel-btn"
+                    onclick="closeModal('inventoryModal')">
+                Cancel
+            </button>
+
+            <button class="save-btn"
+                    onclick="saveInventory()">
+                Save
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ================= CHORE MODAL ================= -->
+
+<div class="modal" id="choreModal">
+
+    <div class="modal-box">
+
+        <h3>🧹 Add Chore</h3>
+
+        <div class="form-group">
+
+            <label>Chore</label>
+
+            <input id="choreTitle"
+                   placeholder="Example: Clean the kitchen">
+
+        </div>
+
+        <div class="form-group">
+
+            <label>Assigned To</label>
+
+            <select id="choreAssignee"></select>
+
+        </div>
+
+        <div class="form-group">
+
+            <label>Frequency</label>
+
+            <select id="choreFrequency">
+
+                <option value="Once">
+                    Once
+                </option>
+
+                <option value="Daily">
+                    Daily
+                </option>
+
+                <option value="Weekly">
+                    Weekly
+                </option>
+
+                <option value="Monthly">
+                    Monthly
+                </option>
+
+            </select>
+
+        </div>
+
+        <div class="form-group">
+
+            <label>Due Date</label>
+
+            <input type="date"
+                   id="choreDate">
+
+        </div>
+
+        <div class="modal-actions">
+
+            <button class="cancel-btn"
+                    onclick="closeModal('choreModal')">
+                Cancel
+            </button>
+
+            <button class="save-btn"
+                    onclick="saveChore()">
+                Save
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* =========================================================
+   HOME MANAGEMENT SYSTEM
+   SINGLE FILE VERSION
+========================================================= */
+
+
+/* ================= DATA ================= */
+
+let users =
+JSON.parse(localStorage.getItem("homeUsers")) || [];
+
+let currentUser =
+JSON.parse(localStorage.getItem("homeCurrentUser")) || null;
+
+let inventory =
+JSON.parse(localStorage.getItem("homeInventory")) || [];
+
+let chores =
+JSON.parse(localStorage.getItem("homeChores")) || [];
+
+let members =
+JSON.parse(localStorage.getItem("homeMembers")) || [];
+
+let categories =
+JSON.parse(localStorage.getItem("homeCategories")) || [
+    "Food",
+    "Drinks",
+    "Cleaning",
+    "Bathroom",
+    "Medicine",
+    "Kitchen",
+    "Electronics",
+    "Other"
+];
+
+let shopping =
+JSON.parse(localStorage.getItem("homeShopping")) || [];
+
+let notifications =
+JSON.parse(localStorage.getItem("homeNotifications")) || [];
+
+
+/* ================= INITIALIZATION ================= */
+
+window.onload = function() {
+
+    if(currentUser) {
+
+        showApp();
+
+    }
+
+    initializeDefaultMember();
+
+    updateEverything();
+
+};
+
+
+/* ================= AUTH ================= */
+
+function showRegister() {
+
+    document.getElementById("loginForm").style.display = "none";
+
+    document.getElementById("registerForm").style.display = "block";
+
+    document.getElementById("loginSubtitle").innerText =
+        "Create your household account";
+
+}
+
+
+function showLogin() {
+
+    document.getElementById("loginForm").style.display = "block";
+
+    document.getElementById("registerForm").style.display = "none";
+
+    document.getElementById("loginSubtitle").innerText =
+        "Home Management System";
+
+}
+
+
+function register() {
+
+    const name =
+        document.getElementById("registerName").value.trim();
+
+    const email =
+        document.getElementById("registerEmail").value.trim();
+
+    const password =
+        document.getElementById("registerPassword").value;
+
+    if(!name || !email || !password) {
+
+        alert("Please complete all fields.");
+
+        return;
+
+    }
+
+    if(users.some(u => u.email === email)) {
+
+        alert("Email already registered.");
+
+        return;
+
+    }
+
+    const user = {
+
+        id: Date.now(),
+
+        name: name,
+
+        email: email,
+
+        password: password
+
+    };
+
+    users.push(user);
+
+    saveData();
+
+    alert("Account created successfully!");
+
+    document.getElementById("loginEmail").value = email;
+
+    showLogin();
+
+}
+
+
+function login() {
+
+    const email =
+        document.getElementById("loginEmail").value.trim();
+
+    const password =
+        document.getElementById("loginPassword").value;
+
+    const user =
+        users.find(
+            u =>
+            u.email === email &&
+            u.password === password
+        );
+
+    if(!user) {
+
+        alert("Invalid email or password.");
+
+        return;
+
+    }
+
+    currentUser = user;
+
+    localStorage.setItem(
+        "homeCurrentUser",
+        JSON.stringify(currentUser)
+    );
+
+    showApp();
+
+}
+
+
+function logout() {
+
+    if(confirm("Are you sure you want to logout?")) {
+
+        currentUser = null;
+
+        localStorage.removeItem("homeCurrentUser");
+
+        document.getElementById("app").style.display = "none";
+
+        document.getElementById("loginPage").style.display = "flex";
+
+    }
+
+}
+
+
+/* ================= APP ================= */
+
+function showApp() {
+
+    document.getElementById("loginPage").style.display = "none";
+
+    document.getElementById("app").style.display = "block";
+
+    document.getElementById("welcomeUser").innerText =
+        "Hi, " + currentUser.name;
+
+    document.getElementById("userAvatar").innerText =
+        currentUser.name.charAt(0).toUpperCase();
+
+    updateEverything();
+
+}
+
+
+/* ================= NAVIGATION ================= */
+
+function showPage(page, element) {
+
+    document.querySelectorAll(".page")
+        .forEach(p => p.classList.remove("active"));
+
+    document.getElementById(page)
+        .classList.add("active");
+
+    document.querySelectorAll(".nav-item")
+        .forEach(n => n.classList.remove("active"));
+
+    if(element) {
+
+        element.classList.add("active");
+
+    }
+
+    const titles = {
+
+        dashboard: "Dashboard",
+
+        inventory: "Inventory",
+
+        chores: "Chores",
+
+        shopping: "Shopping List",
+
+        household: "Household",
+
+        reports: "Reports",
+
+        notifications: "Notifications"
+
+    };
+
+    document.getElementById("pageTitle").innerText =
+        titles[page];
+
+    updateEverything();
+
+}
+
+
+function showPageById(page) {
+
+    const navItems =
+        document.querySelectorAll(".nav-item");
+
+    let target = null;
+
+    navItems.forEach(item => {
+
+        if(item.innerText.toLowerCase().includes(page)) {
+
+            target = item;
+
+        }
+
+    });
+
+    showPage(page, target);
+
+}
+
+
+/* ================= MODALS ================= */
+
+function openInventoryModal() {
+
+    populateCategorySelect();
+
+    document.getElementById("inventoryModal")
+        .classList.add("active");
+
+}
+
+
+function openChoreModal() {
+
+    populateMemberSelect();
+
+    document.getElementById("choreDate").value =
+        new Date().toISOString().split("T")[0];
+
+    document.getElementById("choreModal")
+        .classList.add("active");
+
+}
+
+
+function closeModal(id) {
+
+    document.getElementById(id)
+        .classList.remove("active");
+
+}
+
+
+/* ================= INVENTORY ================= */
+
+function saveInventory() {
+
+    const name =
+        document.getElementById("itemName").value.trim();
+
+    const category =
+        document.getElementById("itemCategory").value;
+
+    const quantity =
+        Number(document.getElementById("itemQuantity").value);
+
+    const unit =
+        document.getElementById("itemUnit").value.trim();
+
+    const minimum =
+        Number(document.getElementById("itemMinimum").value);
+
+    const location =
+        document.getElementById("itemLocation").value.trim();
+
+    const expiration =
+        document.getElementById("itemExpiration").value;
+
+    if(!name || isNaN(quantity)) {
+
+        alert("Please enter the item name and quantity.");
+
+        return;
+
+    }
+
+    const item = {
+
+        id: Date.now(),
+
+        name,
+
+        category,
+
+        quantity,
+
+        unit,
+
+        minimum,
+
+        location,
+
+        expiration
+
+    };
+
+    inventory.push(item);
+
+    saveData();
+
+    closeModal("inventoryModal");
+
+    clearInventoryForm();
+
+    updateEverything();
+
+    generateNotifications();
+
+}
+
+
+function clearInventoryForm() {
+
+    document.getElementById("itemName").value = "";
+
+    document.getElementById("itemQuantity").value = "";
+
+    document.getElementById("itemUnit").value = "";
+
+    document.getElementById("itemMinimum").value = "";
+
+    document.getElementById("itemLocation").value = "";
+
+    document.getElementById("itemExpiration").value = "";
+
+}
+
+
+function changeQuantity(id, amount) {
+
+    const item =
+        inventory.find(i => i.id === id);
+
+    if(!item) return;
+
+    item.quantity += amount;
+
+    if(item.quantity < 0) {
+
+        item.quantity = 0;
+
+    }
+
+    saveData();
+
+    updateEverything();
+
+    generateNotifications();
+
+}
+
+
+function deleteInventory(id) {
+
+    if(!confirm("Delete this inventory item?")) return;
+
+    inventory =
+        inventory.filter(i => i.id !== id);
+
+    saveData();
+
+    updateEverything();
+
+}
+
+
+function getInventoryStatus(item) {
+
+    if(item.quantity <= 0) {
+
+        return {
+            text: "Out of Stock",
+            class: "red"
+        };
+
+    }
+
+    if(item.quantity <= item.minimum) {
+
+        return {
+            text: "Low Stock",
+            class: "yellow"
+        };
+
+    }
+
+    return {
+        text: "Available",
+        class: "green"
+    };
+
+}
+
+
+function inventoryHTML(item) {
+
+    const status =
+        getInventoryStatus(item);
+
+    let expirationText = "—";
+
+    if(item.expiration) {
+
+        const days =
+            daysUntil(item.expiration);
+
+        if(days < 0) {
+
+            expirationText =
+                `<span class="badge red">Expired</span>`;
+
+        }
+
+        else if(days <= 7) {
+
+            expirationText =
+                `<span class="badge yellow">
+                    ${days} days
+                </span>`;
+
+        }
+
+        else {
+
+            expirationText =
+                item.expiration;
+
+        }
+
+    }
+
+    return `
+
+        <tr>
+
+            <td>
+                <strong>${escapeHTML(item.name)}</strong>
+            </td>
+
+            <td>
+                <span class="badge blue">
+                    ${escapeHTML(item.category)}
+                </span>
+            </td>
+
+            <td>
+
+                <div class="quantity-controls">
+
+                    <button
+                        onclick="changeQuantity(${item.id}, -1)">
+                        −
+                    </button>
+
+                    <strong>${item.quantity}</strong>
+
+                    <button
+                        onclick="changeQuantity(${item.id}, 1)">
+                        +
+                    </button>
+
+                </div>
+
+            </td>
+
+            <td>${escapeHTML(item.unit || "pcs")}</td>
+
+            <td>${escapeHTML(item.location || "—")}</td>
+
+            <td>${expirationText}</td>
+
+            <td>
+
+                <span class="badge ${status.class}">
+                    ${status.text}
+                </span>
+
+            </td>
+
+            <td>
+
+                <button
+                    class="delete-btn"
+                    onclick="deleteInventory(${item.id})">
+                    Delete
+                </button>
+
+            </td>
+
+        </tr>
+
+    `;
+
+}
+
+
+function renderInventory() {
+
+    const table =
+        document.getElementById("inventoryTable");
+
+    if(inventory.length === 0) {
+
+        table.innerHTML = `
+
+            <tr>
+                <td colspan="8"
+                    style="text-align:center;padding:30px">
+                    No inventory items yet.
+                </td>
+            </tr>
+
+        `;
+
+        return;
+
+    }
+
+    table.innerHTML =
+        inventory.map(inventoryHTML).join("");
+
+}
+
+
+/* ================= CHORES ================= */
+
+function saveChore() {
+
+    const title =
+        document.getElementById("choreTitle")
+            .value.trim();
+
+    const assigned =
+        document.getElementById("choreAssignee")
+            .value;
+
+    const frequency =
+        document.getElementById("choreFrequency")
+            .value;
+
+    const dueDate =
+        document.getElementById("choreDate")
+            .value;
+
+    if(!title || !dueDate) {
+
+        alert("Please complete the chore details.");
+
+        return;
+
+    }
+
+    const chore = {
+
+        id: Date.now(),
+
+        title,
+
+        assigned,
+
+        frequency,
+
+        dueDate,
+
+        completed: false,
+
+        lastCompleted: null
+
+    };
+
+    chores.push(chore);
+
+    saveData();
+
+    closeModal("choreModal");
+
+    document.getElementById("choreTitle").value = "";
+
+    updateEverything();
+
+}
+
+
+function toggleChore(id) {
+
+    const chore =
+        chores.find(c => c.id === id);
+
+    if(!chore) return;
+
+    chore.completed =
+        !chore.completed;
+
+    if(chore.completed) {
+
+        chore.lastCompleted =
+            new Date().toISOString();
+
+        /*
+         Recurring chores automatically
+         receive a new due date.
+        */
+
+        if(chore.frequency !== "Once") {
+
+            const date =
+                new Date(chore.dueDate);
+
+            if(chore.frequency === "Daily") {
+
+                date.setDate(date.getDate() + 1);
+
+            }
+
+            else if(chore.frequency === "Weekly") {
+
+                date.setDate(date.getDate() + 7);
+
+            }
+
+            else if(chore.frequency === "Monthly") {
+
+                date.setMonth(date.getMonth() + 1);
+
+            }
+
+            chore.dueDate =
+                date.toISOString().split("T")[0];
+
+            chore.completed = false;
+
+        }
+
+    }
+
+    saveData();
+
+    updateEverything();
+
+}
+
+
+function deleteChore(id) {
+
+    if(!confirm("Delete this chore?")) return;
+
+    chores =
+        chores.filter(c => c.id !== id);
+
+    saveData();
+
+    updateEverything();
+
+}
+
+
+function renderChores() {
+
+    const container =
+        document.getElementById("choreList");
+
+    if(chores.length === 0) {
+
+        container.innerHTML = `
+            <p style="text-align:center;padding:30px">
+                No chores yet.
+            </p>
+        `;
+
+        return;
+
+    }
+
+    container.innerHTML =
+        chores.map(chore => `
+
+        <div class="chore">
+
+            <div class="chore-left">
+
+                <input
+                    type="checkbox"
+                    class="chore-check"
+                    ${chore.completed ? "checked" : ""}
+                    onchange="toggleChore(${chore.id})">
+
+                <div>
+
+                    <strong
+                        class="${chore.completed ? "completed" : ""}">
+                        ${escapeHTML(chore.title)}
+                    </strong>
+
+                    <br>
+
+                    <small>
+
+                        Assigned to:
+                        ${escapeHTML(chore.assigned)}
+
+                        |
+
+                        Due:
+                        ${chore.dueDate}
+
+                        |
+
+                        ${chore.frequency}
+
+                    </small>
+
+                </div>
+
+            </div>
+
+            <button
+                class="delete-btn"
+                onclick="deleteChore(${chore.id})">
+                Delete
+            </button>
+
+        </div>
+
+    `).join("");
+
+}
+
+
+/* ================= SHOPPING ================= */
+
+function addShoppingItem() {
+
+    const name =
+        prompt("What do you need to buy?");
+
+    if(!name) return;
+
+    shopping.push({
+
+        id: Date.now(),
+
+        name,
+
+        completed: false
+
+    });
+
+    saveData();
+
+    updateEverything();
+
+}
+
+
+function toggleShopping(id) {
+
+    const item =
+        shopping.find(i => i.id === id);
+
+    if(!item) return;
+
+    item.completed =
+        !item.completed;
+
+    saveData();
+
+    updateEverything();
+
+}
+
+
+function deleteShopping(id) {
+
+    shopping =
+        shopping.filter(i => i.id !== id);
+
+    saveData();
+
+    updateEverything();
+
+}
+
+
+function generateShoppingList() {
+
+    const automatic =
+        inventory
+
+        .filter(i => i.quantity <= i.minimum)
+
+        .map(i => i.name);
+
+    automatic.forEach(name => {
+
+        if(!shopping.some(s => s.name === name)) {
+
+            shopping.push({
+
+                id: Date.now() + Math.random(),
+
+                name,
+
+                completed: false,
+
+                automatic: true
+
+            });
+
+        }
+
+    });
+
+}
+
+
+function renderShopping() {
+
+    generateShoppingList();
+
+    const container =
+        document.getElementById("shoppingList");
+
+    if(shopping.length === 0) {
+
+        container.innerHTML = `
+            <p style="text-align:center;padding:30px">
+                Shopping list is empty.
+            </p>
+        `;
+
+        return;
+
+    }
+
+    container.innerHTML =
+        shopping.map(item => `
+
+        <div class="shopping-item">
+
+            <label>
+
+                <input
+                    type="checkbox"
+                    ${item.completed ? "checked" : ""}
+                    onchange="toggleShopping(${item.id})">
+
+                <span
+                    class="${item.completed ? "completed" : ""}">
+                    ${escapeHTML(item.name)}
+                </span>
+
+                ${
+                    item.automatic
+                    ?
+                    `<span class="badge yellow">
+                        Low Stock
+                    </span>`
+                    :
+                    ""
+                }
+
+            </label>
+
+            <button
+                class="delete-btn"
+                onclick="deleteShopping(${item.id})">
+                Delete
+            </button>
+
+        </div>
+
+    `).join("");
+
+    saveData();
+
+}
+
+
+/* ================= MEMBERS ================= */
+
+function initializeDefaultMember() {
+
+    if(!currentUser) return;
+
+    if(members.length === 0) {
+
+        members.push({
+
+            id: currentUser.id,
+
+            name: currentUser.name,
+
+            role: "Owner"
+
+        });
+
+        saveData();
+
+    }
+
+}
+
+
+function addMember() {
+
+    const name =
+        prompt("Enter household member name:");
+
+    if(!name) return;
+
+    const role =
+        prompt("Enter role (Parent, Child, Guardian, etc.):")
+        || "Member";
+
+    members.push({
+
+        id: Date.now(),
+
+        name,
+
+        role
+
+    });
+
+    saveData();
+
+    updateEverything();
+
+}
+
+
+function renderMembers() {
+
+    const container =
+        document.getElementById("memberList");
+
+    container.innerHTML =
+        members.map(member => `
+
+        <div class="member">
+
+            <div class="member-avatar">
+                ${escapeHTML(member.name.charAt(0).toUpperCase())}
+            </div>
+
+            <strong>
+                ${escapeHTML(member.name)}
+            </strong>
+
+            <p>
+                ${escapeHTML(member.role)}
+            </p>
+
+        </div>
+
+    `).join("");
+
+}
+
+
+/* ================= CATEGORIES ================= */
+
+function addCategory() {
+
+    const category =
+        prompt("Enter new category:");
+
+    if(!category) return;
+
+    if(categories.includes(category)) {
+
+        alert("Category already exists.");
+
+        return;
+
+    }
+
+    categories.push(category);
+
+    saveData();
+
+    updateEverything();
+
+}
+
+
+function renderCategories() {
+
+    const container =
+        document.getElementById("categoryList");
+
+    container.innerHTML =
+        categories.map(category => `
+
+        <span
+            class="badge blue"
+            style="margin:5px">
+            ${escapeHTML(category)}
+        </span>
+
+    `).join("");
+
+}
+
+
+function populateCategorySelect() {
+
+    const select =
+        document.getElementById("itemCategory");
+
+    select.innerHTML =
+        categories.map(c => `
+
+            <option value="${escapeHTML(c)}">
+                ${escapeHTML(c)}
+            </option>
+
+        `).join("");
+
+}
+
+
+function populateMemberSelect() {
+
+    const select =
+        document.getElementById("choreAssignee");
+
+    select.innerHTML =
+        members.map(m => `
+
+            <option value="${escapeHTML(m.name)}">
+                ${escapeHTML(m.name)}
+            </option>
+
+        `).join("");
+
+}
+
+
+/* ================= NOTIFICATIONS ================= */
+
+function generateNotifications() {
+
+    notifications = [];
+
+    inventory.forEach(item => {
+
+        if(item.quantity <= 0) {
+
+            notifications.push({
+
+                id: Date.now() + Math.random(),
+
+                title: "Out of Stock",
+
+                message:
+                    item.name + " is out of stock.",
+
+                type: "danger"
+
+            });
+
+        }
+
+        else if(item.quantity <= item.minimum) {
+
+            notifications.push({
+
+                id: Date.now() + Math.random(),
+
+                title: "Low Stock",
+
+                message:
+                    item.name + " is running low.",
+
+                type: "warning"
+
+            });
+
+        }
+
+        if(item.expiration) {
+
+            const days =
+                daysUntil(item.expiration);
+
+            if(days < 0) {
+
+                notifications.push({
+
+                    id: Date.now() + Math.random(),
+
+                    title: "Expired Item",
+
+                    message:
+                        item.name + " has expired.",
+
+                    type: "danger"
+
+                });
+
+            }
+
+            else if(days <= 7) {
+
+                notifications.push({
+
+                    id: Date.now() + Math.random(),
+
+                    title: "Expiration Warning",
+
+                    message:
+                        item.name +
+                        " expires in " +
+                        days +
+                        " day(s).",
+
+                    type: "warning"
+
+                });
+
+            }
+
+        }
+
+    });
+
+    chores.forEach(chore => {
+
+        if(!chore.completed) {
+
+            const days =
+                daysUntil(chore.dueDate);
+
+            if(days < 0) {
+
+                notifications.push({
+
+                    id: Date.now() + Math.random(),
+
+                    title: "Overdue Chore",
+
+                    message:
+                        chore.title +
+                        " is overdue.",
+
+                    type: "danger"
+
+                });
+
+            }
+
+        }
+
+    });
+
+    saveData();
+
+}
+
+
+function renderNotifications() {
+
+    const container =
+        document.getElementById("notificationList");
+
+    const dashboard =
+        document.getElementById("dashboardNotifications");
+
+    if(notifications.length === 0) {
+
+        container.innerHTML =
+            "<p>No notifications.</p>";
+
+        dashboard.innerHTML =
+            "<p>No notifications.</p>";
+
+        return;
+
+    }
+
+    const html =
+        notifications.map(n => `
+
+        <div class="notification ${n.type}">
+
+            <strong>
+                ${escapeHTML(n.title)}
+            </strong>
+
+            <br>
+
+            ${escapeHTML(n.message)}
+
+        </div>
+
+    `).join("");
+
+    container.innerHTML = html;
+
+    dashboard.innerHTML =
+        notifications.slice(0, 5).map(n => `
+
+        <div class="notification ${n.type}">
+
+            <strong>
+                ${escapeHTML(n.title)}
+            </strong>
+
+            <br>
+
+            ${escapeHTML(n.message)}
+
+        </div>
+
+    `).join("");
+
+}
+
+
+function clearNotifications() {
+
+    notifications = [];
+
+    saveData();
+
+    updateEverything();
+
+}
+
+
+/* ================= REPORTS ================= */
+
+function renderReports() {
+
+    const completed =
+        chores.filter(c => c.completed).length;
+
+    const pending =
+        chores.filter(c => !c.completed).length;
+
+    const low =
+        inventory.filter(
+            i => i.quantity <= i.minimum
+        ).length;
+
+    const expiring =
+        inventory.filter(i => {
+
+            if(!i.expiration) return false;
+
+            return daysUntil(i.expiration) <= 7;
+
+        }).length;
+
+    const quantity =
+        inventory.reduce(
+            (sum, item) =>
+            sum + Number(item.quantity),
+            0
+        );
+
+    document.getElementById("reportInventory")
+        .innerText = inventory.length;
+
+    document.getElementById("reportQuantity")
+        .innerText = quantity;
+
+    document.getElementById("reportCompleted")
+        .innerText = completed;
+
+    document.getElementById("reportPending")
+        .innerText = pending;
+
+    document.getElementById("reportLow")
+        .innerText = low;
+
+    document.getElementById("reportExpiring")
+        .innerText = expiring;
+
+}
+
+
+/* ================= DASHBOARD ================= */
+
+function renderDashboard() {
+
+    const lowStock =
+        inventory.filter(
+            i => i.quantity <= i.minimum
+        ).length;
+
+    const pending =
+        chores.filter(
+            c => !c.completed
+        ).length;
+
+    document.getElementById("statInventory")
+        .innerText = inventory.length;
+
+    document.getElementById("statLowStock")
+        .innerText = lowStock;
+
+    document.getElementById("statChores")
+        .innerText = pending;
+
+    document.getElementById("statMembers")
+        .innerText = members.length;
+
+
+    /* INVENTORY */
+
+    const dashboardInventory =
+        document.getElementById("dashboardInventory");
+
+    if(inventory.length === 0) {
+
+        dashboardInventory.innerHTML =
+            "<p>No inventory items.</p>";
+
+    }
+
+    else {
+
+        dashboardInventory.innerHTML =
+            inventory.slice(0,5).map(item => {
+
+                const status =
+                    getInventoryStatus(item);
+
+                return `
+
+                <div class="shopping-item">
+
+                    <span>
+                        <strong>
+                            ${escapeHTML(item.name)}
+                        </strong>
+                        <br>
+                        <small>
+                            ${item.quantity}
+                            ${escapeHTML(item.unit || "pcs")}
+                        </small>
+                    </span>
+
+                    <span class="badge ${status.class}">
+                        ${status.text}
+                    </span>
+
+                </div>
+
+                `;
+
+            }).join("");
+
+    }
+
+
+    /* CHORES */
+
+    const dashboardChores =
+        document.getElementById("dashboardChores");
+
+    const pendingChores =
+        chores.filter(c => !c.completed);
+
+    if(pendingChores.length === 0) {
+
+        dashboardChores.innerHTML =
+            "<p>No pending chores.</p>";
+
+    }
+
+    else {
+
+        dashboardChores.innerHTML =
+            pendingChores.slice(0,5).map(chore => `
+
+                <div class="chore">
+
+                    <div>
+
+                        <strong>
+                            ${escapeHTML(chore.title)}
+                        </strong>
+
+                        <br>
+
+                        <small>
+                            ${escapeHTML(chore.assigned)}
+                            · Due ${chore.dueDate}
+                        </small>
+
+                    </div>
+
+                    <button
+                        class="small-btn"
+                        onclick="toggleChore(${chore.id})">
+                        ✓
+                    </button>
+
+                </div>
+
+            `).join("");
+
+    }
+
+
+    /* SHOPPING */
+
+    const dashboardShopping =
+        document.getElementById("dashboardShopping");
+
+    const pendingShopping =
+        shopping.filter(s => !s.completed);
+
+    if(pendingShopping.length === 0) {
+
+        dashboardShopping.innerHTML =
+            "<p>Nothing to buy.</p>";
+
+    }
+
+    else {
+
+        dashboardShopping.innerHTML =
+            pendingShopping.slice(0,5).map(item => `
+
+                <div class="shopping-item">
+
+                    <span>
+                        🛒 ${escapeHTML(item.name)}
+                    </span>
+
+                    <button
+                        class="small-btn"
+                        onclick="toggleShopping(${item.id})">
+                        ✓
+                    </button>
+
+                </div>
+
+            `).join("");
+
+    }
+
+}
+
+
+/* ================= HELPERS ================= */
+
+function daysUntil(dateString) {
+
+    const today =
+        new Date();
+
+    today.setHours(0,0,0,0);
+
+    const date =
+        new Date(dateString);
+
+    date.setHours(0,0,0,0);
+
+    const difference =
+        date - today;
+
+    return Math.ceil(
+        difference / (1000 * 60 * 60 * 24)
+    );
+
+}
+
+
+function escapeHTML(text) {
+
+    if(text === undefined || text === null) {
+
+        return "";
+
+    }
+
+    return String(text)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+
+}
+
+
+/* ================= SAVE DATA ================= */
+
+function saveData() {
+
+    localStorage.setItem(
+        "homeUsers",
+        JSON.stringify(users)
+    );
+
+    localStorage.setItem(
+        "homeInventory",
+        JSON.stringify(inventory)
+    );
+
+    localStorage.setItem(
+        "homeChores",
+        JSON.stringify(chores)
+    );
+
+    localStorage.setItem(
+        "homeMembers",
+        JSON.stringify(members)
+    );
+
+    localStorage.setItem(
+        "homeCategories",
+        JSON.stringify(categories)
+    );
+
+    localStorage.setItem(
+        "homeShopping",
+        JSON.stringify(shopping)
+    );
+
+    localStorage.setItem(
+        "homeNotifications",
+        JSON.stringify(notifications)
+    );
+
+}
+
+
+/* ================= UPDATE EVERYTHING ================= */
+
+function updateEverything() {
+
+    if(!currentUser) return;
+
+    initializeDefaultMember();
+
+    generateNotifications();
+
+    renderInventory();
+
+    renderChores();
+
+    renderShopping();
+
+    renderMembers();
+
+    renderCategories();
+
+    renderNotifications();
+
+    renderReports();
+
+    renderDashboard();
+
+}
+
+
+/* ================= AUTO UPDATE ================= */
+
+setInterval(() => {
+
+    if(currentUser) {
+
+        generateNotifications();
+
+        updateEverything();
+
+    }
+
+}, 60000);
+
+</script>
+
+</body>
+</html>
